@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --cyber-red: #ff0033;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer components {
+  .cyber-button {
+    @apply relative px-8 py-3 bg-transparent border border-cyber-red text-cyber-red font-mono uppercase tracking-widest overflow-hidden transition-all duration-300;
+  }
+
+  .cyber-button::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-full bg-cyber-red/10 transform -translate-x-full skew-x-12 transition-transform duration-500 ease-out;
+  }
+
+  .cyber-button:hover::before {
+    @apply translate-x-0;
+  }
+
+  .cyber-button:hover {
+    @apply text-white;
+    box-shadow: 0 0 15px rgba(255, 0, 51, 0.5);
+  }
+
+  .cyber-card {
+    @apply relative border border-zinc-800 bg-black/50 backdrop-blur-sm p-6 overflow-hidden;
+  }
+
+  .cyber-card-glitch {
+    @apply absolute top-0 left-0 w-[2px] h-full bg-cyber-red opacity-0 transition-opacity duration-300;
+  }
+
+  .cyber-card:hover .cyber-card-glitch {
+    @apply opacity-100;
+    box-shadow: 0 0 10px #ff0033;
+  }
+}
+
+@layer utilities {
+
+  /* Typography */
+  .font-cyber {
+    font-family: var(--font-rajdhani), sans-serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-share-tech-mono), monospace;
+  }
+
+  /* Text Effects */
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 0, 51, 0.7);
+  }
+
+  .text-glow-white {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Borders & Boxes */
+  .border-cyber {
+    @apply border border-cyber-red;
+  }
+
+  .clip-corner-tr {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+
+  .cyber-grid-bg {
+    background-size: 50px 50px;
+    background-image: linear-gradient(to right, rgba(255, 0, 51, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 0, 51, 0.05) 1px, transparent 1px);
+  }
+}
