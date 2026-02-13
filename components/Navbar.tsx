@@ -29,7 +29,7 @@ export default function Navbar() {
                         </div>
                         <div className="flex flex-col">
                             <Link href="/" className="font-cyber font-bold text-3xl tracking-wider text-white group-hover:text-shadow-glow transition-all">
-                                CYBERCOM
+                                CYBERTRON
                             </Link>
                             <span className="text-[10px] text-cyber-red font-mono tracking-[0.3em] uppercase opacity-70"></span>
                         </div>
